@@ -1,0 +1,92 @@
+{
+ "mode": "data-processing",
+ "total_s": 9.747,
+ "cpu_seconds": 31.537,
+ "cgroup_cpu_seconds": 31.551,
+ "cgroup_outside_run": [],
+ "stage_seconds": {
+  "load": 2.76,
+  "map operation (tokenizing train)": 6.453,
+  "filter operation (filtering train)": 0.314,
+  "packing the train split": 0.015,
+  "write": 0.19
+ },
+ "output_rows": 2,
+ "output_tokens": 7470,
+ "output_columns": [
+  "input_ids",
+  "seq_lengths"
+ ],
+ "output_tokens_per_second": 766.4041197034686,
+ "content_sha256": "2549a5f72c9531a344bbf4757ec743ae97d7d586248593d82a1a8684dce4db9f",
+ "batch_digests": {
+  "0": [
+   "2549a5f72c9531a3"
+  ]
+ },
+ "digest_columns": [
+  "input_ids",
+  "seq_lengths"
+ ],
+ "digest_block_rows": 256,
+ "input_rows_per_second": 61.557402277623886,
+ "input_rows": 600,
+ "sample": {
+  "path": "/tmp/sc.aFdYPT/data.parquet",
+  "file_sha256": "382cbb1bd57e44eec6513b0ae28d520ff93a7f081b58072b8160b842c1aa12f6"
+ },
+ "workers": 16,
+ "cpu_count": 224,
+ "cpus_usable": 26,
+ "cpus_pinned": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15
+ ],
+ "loadavg_start": [
+  10.0341796875,
+  10.0849609375,
+  10.0322265625
+ ],
+ "loadavg_end": [
+  9.2080078125,
+  9.900390625,
+  9.97216796875
+ ],
+ "env": {
+  "HALO_DATASET_NUM_PROC": "16",
+  "TOKENIZERS_PARALLELISM": "false",
+  "RAYON_NUM_THREADS": null,
+  "OMP_NUM_THREADS": "1"
+ },
+ "tokenizer": "/tmp/tokenizer",
+ "tokenizer_sha256": "ecd5b570771780e75e6bc3c383500646c29722d6632a4ec082055e42b8763f6d",
+ "tokenizer_backend": "hf",
+ "max_length": 4096,
+ "packing_strategy": "bfd",
+ "halo_commit": null,
+ "versions": {
+  "python": "3.12.3",
+  "transformers": "5.24.1",
+  "datasets": "5.0.1",
+  "tokenizers": "0.23.1",
+  "pyarrow": "24.0.0"
+ },
+ "world_size": null,
+ "gpu_name": null,
+ "script": "scripts/before_training/prepare_dataset.py",
+ "config_sha256": "898e8002d385a6b807945ba34590df5d2606122dfa5a937c02bd5f3196ae145a"
+}

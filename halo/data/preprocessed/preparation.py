@@ -1,14 +1,17 @@
 """Offline dataset preparation: tokenize, optionally pack, then save or shard the artifact beside its stamp."""
 
+import functools
 import logging
 import os
 from dataclasses import asdict
 from typing import Any
 
-from datasets import Dataset, DatasetDict
+from datasets import Dataset, DatasetDict, Features, List, Value
+from transformers import PreTrainedTokenizerFast
 
 from halo.data.chat_render import resolve_final_turn_closers
-from halo.data.pipeline.coordinated_map import coordinated_pack, resolve_map_num_proc
+from halo.data.pipeline.coordinated_map import coordinated_map, coordinated_pack, resolve_map_num_proc
+from halo.data.pipeline.rejected_rows import report_rejected_rows
 from halo.data.preprocessed.metadata import PreprocessedDatasetMetadata, PreprocessingConfig, is_chat_bake
 from halo.data.preprocessed.shard_index import SHARD_INDEX_FILE, ShardIndex, ShardInfo, write_stamped_sidecar
 from halo.data.preprocessed.tokenization import resolve_label_eos_token_ids, tokenize_dataset, tokenize_vlm_dataset
@@ -118,6 +121,49 @@ def _resolve_baked_splits(dataset: Dataset | DatasetDict) -> tuple[Dataset | Non
     return dataset.get("train"), dataset[test_source] if test_source else None
 
 
+def _packed_documents(batch, *, tokenizer, text_field: str, append_eos: bool):
+    """Raw text has an all-ones mask until packing discards it. Only empty rows can fail that mask."""
+    texts = [text for text in batch[text_field] if isinstance(text, str) and text]
+    if not texts:
+        return {"input_ids": []}
+    ids = tokenizer(
+        texts,
+        add_special_tokens=False,
+        truncation=False,
+        padding=False,
+        return_attention_mask=False,
+        return_token_type_ids=False,
+    )["input_ids"]
+    if len(ids) != len(texts):
+        raise ValueError("The tokenizer changed the document count. Disable packing or use a document tokenizer.")
+    if append_eos and tokenizer.eos_token_id is not None:
+        return {"input_ids": [row + [tokenizer.eos_token_id] for row in ids]}
+    return {"input_ids": [row for row in ids if row]}
+
+
+def _raw_pack_input(data: Dataset, tokenizer, config: PreprocessingConfig, split: str) -> Dataset:
+    """Reject invalid raw documents before writing Arrow so the packer reads contiguous token lists."""
+    process = functools.partial(
+        _packed_documents, tokenizer=tokenizer, text_field=config.text_field, append_eos=config.append_eos
+    )
+    rows = coordinated_map(
+        data,
+        process,
+        desc=f"tokenizing {split}",
+        num_proc=resolve_map_num_proc(config.num_proc),
+        batched=True,
+        batch_size=128,
+        remove_columns=list(data.column_names),
+        features=Features({"input_ids": List(Value("int32"))}),
+    )
+    if len(data) and not len(rows):
+        raise ValueError(
+            f"Every example in the '{split}' split was dropped during tokenization. Check the text field."
+        )
+    report_rejected_rows(len(data), len(rows), f"tokenization of '{split}' (rows over max_length={config.max_length})")
+    return rows
+
+
 def _tokenize_splits(
     splits: dict[str, Dataset | None],
     tokenizer_or_processor: Any,
@@ -129,7 +175,19 @@ def _tokenize_splits(
     for split, split_data in splits.items():
         if split_data is None:
             continue
-        rows = tokenize(split_data, tokenizer_or_processor, config, split, eos_token_ids=eos_token_ids)
+        if (
+            config.pack_sequences
+            and config.mode == "text"
+            and config.tokenizer_backend == "hf"
+            and not config.is_vlm
+            and not config.train_on_completions_only
+            and config.reasoning_effort_field is None
+            and config.text_field in split_data.column_names
+            and isinstance(tokenizer_or_processor, PreTrainedTokenizerFast)
+        ):
+            rows = _raw_pack_input(split_data, tokenizer_or_processor, config, split)
+        else:
+            rows = tokenize(split_data, tokenizer_or_processor, config, split, eos_token_ids=eos_token_ids)
         if config.pack_sequences:
             rows = coordinated_pack(
                 rows,

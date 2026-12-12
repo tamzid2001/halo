@@ -1,0 +1,3 @@
+SKIPPED [2] tests/common/tokenizers.py:47: tokenizer zai-org/GLM-4.7-Flash is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: tokenizer google/gemma-4-26B-A4B-it is not in the local HF cache
+20 passed, 11 skipped, 17 warnings in 16.47s

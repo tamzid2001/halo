@@ -1,0 +1,8 @@
+real	1m31.604s
+ "total_s": 31.785,
+ "content_sha256": "b0ebb908198d2f6adfd457dad5ddea531130a3932ddb2b9842c0b58758bcd2a1",
+ "input_rows_per_second": 3146.1381154632686,
+real	1m23.164s
+ "total_s": 26.548,
+ "content_sha256": "b0ebb908198d2f6adfd457dad5ddea531130a3932ddb2b9842c0b58758bcd2a1",
+ "input_rows_per_second": 3766.7620913063133,

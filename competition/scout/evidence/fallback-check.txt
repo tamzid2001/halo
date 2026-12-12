@@ -1,0 +1,4 @@
+real	1m25.529s
+ "total_s": 24.096,
+ "content_sha256": "b0ebb908198d2f6adfd457dad5ddea531130a3932ddb2b9842c0b58758bcd2a1",
+ "input_rows_per_second": 4150.066401062417,

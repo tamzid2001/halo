@@ -31,10 +31,10 @@ track: "opt-gemma"
 partner_tracks: []
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
+title: "Pack Gemma documents in one pass through Arrow"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
+description: "Batch 128 raw documents at a time with the fast tokenizer. Reject unusable inputs in the same pass and omit a temporary attention mask the packer discards. The existing packer preserved ordered token IDs and sequence boundaries."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -54,11 +54,31 @@ base_commit: "d18283633f241412d888c2d9a3c3858698be38bd"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
-  config: ""        # path of the configuration it uses, if any
+  command: |-
+    PYTHONPATH=. PYTHONDONTWRITEBYTECODE=1 python -c 'import os, subprocess, sys, tempfile
+    from pathlib import Path
+    from huggingface_hub import snapshot_download
+    def call(*args):
+        subprocess.run([sys.executable, "scripts/benchmarks/reference/preparation.py", *args], check=True)
+    p = Path(tempfile.mkdtemp(prefix="sc.",dir="/tmp"))
+    model = p/"tokenizer"
+    snapshot_download("google/gemma-4-E4B-it",revision="4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",allow_patterns=["*.json","*.jinja","*.model","*.txt","*.tiktoken"],local_dir=model)
+    data = p/"data.parquet"
+    call("fetch",data)
+    assert "387c4828c71b4461d730216b73216f3bd748445a3dada02bd49e5a1d554933c5" in Path(str(data)+".sha256").read_text()
+    for d in ("home","tmp","out"):
+        (p/d).mkdir()
+    cfg=Path("scripts/benchmarks/reference/configs/preparation-fineweb-edu.yaml").read_text()
+    for k,v in [("REF_MODEL_DIR",model),("REF_OUTPUT_DIR",p/"out"),("REF_DATA",data)]:
+        cfg=cfg.replace("${"+k+"}",str(v))
+    (p/"config.yaml").write_text(cfg)
+    os.environ.update(HALO_DATASET_NUM_PROC="16",TOKENIZERS_PARALLELISM="false",OMP_NUM_THREADS="1",HOME=str(p/"home"),HF_HOME=str(p/"hf"),TMPDIR=str(p/"tmp"),HF_DATASETS_CACHE=str(p/"cache"),HALO_DATA_ROOT=str(p),REF_OUT=str(p/"result.json"))
+    call("data-processing",p/"config.yaml")
+    print((p/"result.json").read_text())'
+  config: "scripts/benchmarks/reference/configs/preparation-fineweb-edu.yaml"   # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  hardware: "H200"   # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+  minutes: 2   # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -68,18 +88,18 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
+  metric: "Median full preparation throughput"   # what you measured, for example "tokens per second per GPU" or "task success"
+  unit: "input rows/s"
+  baseline: 3477.897958473898   # headline number WITHOUT your change (base commit, or the base model)
+  value: 4242.861385718529   # the same WITH it
+  repeats: 3   # how many times you measured each side. At least 3.
   seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
+  conditions: "One H200 host, CPU preparation only, 16 workers, 100000 ordered FineWeb-Edu documents, BFD 4096, EOS appended. One warmup and three measured trials per side. Fixed input order without sampling."   # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  points: [{"label": "Pair 1", "baseline": 3490.5232294320917, "value": 4139.929621196439}, {"label": "Pair 2", "baseline": 3477.897958473898, "value": 4242.861385718529}, {"label": "Pair 3", "baseline": 3465.1235316539032, "value": 4289.268250836407}, {"label": "Scout raw pair 1", "baseline": 60.6550748079256, "value": 59.683676514473284}, {"label": "Scout raw pair 2", "baseline": 60.04202942059442, "value": 63.13795643481006}, {"label": "Scout raw pair 3", "baseline": 61.557402277623886, "value": 63.31117442228553}, {"label": "Scout raw median", "baseline": 60.6550748079256, "value": 63.13795643481006}]   # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -89,12 +109,12 @@ optimization:
   # A reference row gives it (README, "Measuring an optimization").
   # You are compared with submissions of the same category. Mistral Small 4 and Nemotron have no online RL in Halo
   # yet: for them async-rl means offline RL (offline GRPO) and weight-sync means weight loading only.
-  category: ""
+  category: "data-processing"
   # We recommend FineWeb to test on. Name the dataset and subset you measured on, and if it is not FineWeb,
   # explain why in `dataset_reason`.
-  dataset: ""
-  subset: ""
-  dataset_reason: ""
+  dataset: "HuggingFaceFW/fineweb-edu"
+  subset: "sample-10BT train, first 100000 in sample/10BT/000_00000.parquet @ 87f09149ef4734204d70ed1d046ddc9ca3f2b8f9"
+  dataset_reason: "FineWeb-Edu is the primary benchmark. An independent raw-text smoke pair uses the synthetic training requests from the companion ft-gemma entry."
   post: ""          # Optional: address of your post on X (https://x.com/<you>/status/<number>) about your
                     # optimization, with a link to your writeup. Recommended for your final submission.
 
@@ -149,17 +169,17 @@ final_review: false
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
 trajectories: []
-builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
+builds_on: ["https://github.com/whitecircle/halo/tree/d18283633f241412d888c2d9a3c3858698be38bd", "https://huggingface.co/google/gemma-4-E4B-it/tree/4ecc2ba63bcac23ba4a767fc87025b1450f84c9c", "https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/tree/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9"]   # anyone else's published work you reused. You only get credit for what you add on top.
 writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
+artifacts: ["competition/scout/evidence/audit-base0.json", "competition/scout/evidence/audit-base1.json", "competition/scout/evidence/audit-base2.json", "competition/scout/evidence/audit-base3.json", "competition/scout/evidence/audit-head0.json", "competition/scout/evidence/audit-head1.json", "competition/scout/evidence/audit-head2.json", "competition/scout/evidence/audit-head3.json", "competition/scout/evidence/extra-tests.txt", "competition/scout/evidence/fallback-check.txt", "competition/scout/evidence/matched-base0.json", "competition/scout/evidence/matched-base1.json", "competition/scout/evidence/matched-base2.json", "competition/scout/evidence/matched-base3.json", "competition/scout/evidence/matched-head0.json", "competition/scout/evidence/matched-head1.json", "competition/scout/evidence/matched-head2.json", "competition/scout/evidence/matched-head3.json", "competition/scout/evidence/max-rss-kib.json", "competition/scout/evidence/opt-tests.txt", "competition/scout/evidence/replay.txt", "competition/scout/evidence/summary.json", "competition/scout/evidence/synthetic-base.json", "competition/scout/evidence/synthetic-head.json"]   # paths with logs, traces or profiles
 agents: [{name: "Codex", model: "GPT-6"}]
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
+notes: "Hugging Face job 6b1c91c083f78225c49f3bc9. Custom E4B configuration, no matching kit row. Standard preparation harness on the recorded archive base and source overlay. Output includes token IDs and sequence lengths. Fresh paths vary by launch. Secondary paired data in job 6b1c9518cc12545d65639f01. Earlier exploratory pair retained in the evidence. Agent sessions omitted because the mixed-project transcript contains credentials and private work. Public release and final review are pending."   # free form: anything else the judges should know
+limitations: "Packed HF fast text path only. The secondary 600-row test is dominated by startup costs. No claim about training steps, chat latency, device speed or other tokenizer backends."   # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
-extra: {model: "google/gemma-4-E4B-it"}
+extra: {"model": "google/gemma-4-E4B-it", "revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c", "content_sha256": "b0ebb908198d2f6adfd457dad5ddea531130a3932ddb2b9842c0b58758bcd2a1"}
