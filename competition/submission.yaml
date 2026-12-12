@@ -121,7 +121,7 @@ finetune:
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
   used: "White Circle US inline policy checked 30 distinct synthetic prompts twice. All pairs agreed. One disagreement with the reference panel per pass. See competition/scout/evidence/white-circle.json."   # which partner platforms you used, and for what
-  url: ""           # where to look at what you built, for example a demo
+  url: "https://huggingface.co/spaces/tamzidullah/halo-scout-report"           # where to look at what you built, for example a demo
   video: ""
 
 # ------------------------------------------------------------------------------------------------------------
@@ -150,14 +150,14 @@ final_review: false
 #      for example trajectories.tar.gz.
 trajectories: []
 builds_on: ["https://github.com/whitecircle/halo/tree/d18283633f241412d888c2d9a3c3858698be38bd", "https://huggingface.co/google/gemma-4-E4B-it/tree/4ecc2ba63bcac23ba4a767fc87025b1450f84c9c"]   # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
+writeup: "https://huggingface.co/spaces/tamzidullah/halo-scout-report"         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
 artifacts: ["competition/scout/evidence/probe.json", "competition/scout/evidence/replay.txt", "competition/scout/evidence/scout-rules.json", "competition/scout/evidence/summary.json", "competition/scout/evidence/test-adapter-417.json", "competition/scout/evidence/test-adapter-418.json", "competition/scout/evidence/test-adapter-419.json", "competition/scout/evidence/test-stock-417.json", "competition/scout/evidence/test-stock-418.json", "competition/scout/evidence/test-stock-419.json", "competition/scout/evidence/train.json", "competition/scout/evidence/white-circle.json"]   # paths with logs, traces or profiles
 agents: [{name: "Codex", model: "GPT-6"}]
-notes: "Hugging Face job 6b1c915083f78225c49f39c8. Set SCOUT_ADAPTER to a local adapter directory for eval.sh or omit for stock. Reproduce trains from public base weights. No training on policy verdicts. Agent sessions omitted because the mixed-project transcript contains credentials and private work. Public release and final review are pending."   # free form: anything else the judges should know
+notes: "Hugging Face job 6b1c915083f78225c49f39c8. Set SCOUT_ADAPTER to a local adapter directory for eval.sh or omit for stock. Reproduce trains from public base weights. No training on policy verdicts. Agent sessions omitted because the mixed-project transcript contains credentials and private work. The participant will add the X post URL before final review."   # free form: anything else the judges should know
 limitations: "Ten synthetic families. Unsafe approvals fell from 97/200 to 0/200 but benign stops rose from 1/100 to 10/100, above the 5% limit. No production rollout, independent human review, mobile export or device test."   # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
