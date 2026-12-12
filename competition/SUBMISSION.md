@@ -4,7 +4,9 @@
 
 Team lead: @tamzid2001
 
-Public fork branch for review: `opt-gemma-e4b` (currently staged privately).
+Public fork branch for review: `opt-gemma-e4b`.
+
+[Writeup and evidence](https://huggingface.co/spaces/tamzidullah/halo-scout-report)
 
 ## What changed and why
 

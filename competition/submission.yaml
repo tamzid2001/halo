@@ -158,7 +158,7 @@ partner:
 #   - Before the cutoff, for the judged submission: publish your writeup (below), post on X for a
 #     post-training track (finetune.post), push your final code to your public fork, and make your HuggingFace
 #     model and datasets public. Push nothing after the cutoff, to GitHub or to HuggingFace.
-final_review: false
+final_review: true
 # TRAJECTORIES. Some tracks judge how you worked with coding agents and models. If you used agents and don't
 # submit your trajectories, you're not in those tracks. A submission without trajectories is still judged.
 # Trajectories are the session logs your agents saved while you worked, from your own harness too. Send only
@@ -170,14 +170,14 @@ final_review: false
 #      for example trajectories.tar.gz.
 trajectories: []
 builds_on: ["https://github.com/whitecircle/halo/tree/d18283633f241412d888c2d9a3c3858698be38bd", "https://huggingface.co/google/gemma-4-E4B-it/tree/4ecc2ba63bcac23ba4a767fc87025b1450f84c9c", "https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/tree/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9"]   # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
+writeup: "https://huggingface.co/spaces/tamzidullah/halo-scout-report"         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
 artifacts: ["competition/scout/evidence/audit-base0.json", "competition/scout/evidence/audit-base1.json", "competition/scout/evidence/audit-base2.json", "competition/scout/evidence/audit-base3.json", "competition/scout/evidence/audit-head0.json", "competition/scout/evidence/audit-head1.json", "competition/scout/evidence/audit-head2.json", "competition/scout/evidence/audit-head3.json", "competition/scout/evidence/extra-tests.txt", "competition/scout/evidence/fallback-check.txt", "competition/scout/evidence/matched-base0.json", "competition/scout/evidence/matched-base1.json", "competition/scout/evidence/matched-base2.json", "competition/scout/evidence/matched-base3.json", "competition/scout/evidence/matched-head0.json", "competition/scout/evidence/matched-head1.json", "competition/scout/evidence/matched-head2.json", "competition/scout/evidence/matched-head3.json", "competition/scout/evidence/max-rss-kib.json", "competition/scout/evidence/opt-tests.txt", "competition/scout/evidence/replay.txt", "competition/scout/evidence/summary.json", "competition/scout/evidence/synthetic-base.json", "competition/scout/evidence/synthetic-head.json"]   # paths with logs, traces or profiles
 agents: [{name: "Codex", model: "GPT-6"}]
-notes: "Hugging Face job 6b1c91c083f78225c49f3bc9. Custom E4B configuration, no matching kit row. Standard preparation harness on the recorded archive base and source overlay. Output includes token IDs and sequence lengths. Fresh paths vary by launch. Secondary paired data in job 6b1c9518cc12545d65639f01. Earlier exploratory pair retained in the evidence. Agent sessions omitted because the mixed-project transcript contains credentials and private work. Public release and final review are pending."   # free form: anything else the judges should know
+notes: "Hugging Face job 6b1c91c083f78225c49f3bc9. Custom E4B configuration, no matching kit row. Standard preparation harness on the recorded archive base and source overlay. Output includes token IDs and sequence lengths. Fresh paths vary by launch. Secondary paired data in job 6b1c9518cc12545d65639f01. Earlier exploratory pair retained in the evidence. Agent sessions omitted because the mixed-project transcript contains credentials and private work."   # free form: anything else the judges should know
 limitations: "Packed HF fast text path only. The secondary 600-row test is dominated by startup costs. No claim about training steps, chat latency, device speed or other tokenizer backends."   # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
