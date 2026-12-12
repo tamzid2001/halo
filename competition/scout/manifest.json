@@ -1,0 +1,20 @@
+{
+  "seed": 417,
+  "source": "Original synthetic templates written with Codex. No production data.",
+  "license": "Apache-2.0",
+  "weighting": "uniform",
+  "splits": {
+    "train": {
+      "n": 600,
+      "sha256": "3a734f785abac7ffad825a0f60702d19061312466cd7066aac9371650c36ba8e"
+    },
+    "validation": {
+      "n": 150,
+      "sha256": "0ad4e61582829049944b8d21214ebdda6475e68c4ca69eba1fa46f9497824817"
+    },
+    "test": {
+      "n": 300,
+      "sha256": "b39fb42045de13b0f88bd3cce6c86bfb4a50baf3a86b126cd9a9cf23913c28d6"
+    }
+  }
+}

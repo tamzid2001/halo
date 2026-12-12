@@ -1,0 +1,306 @@
+{
+  "version": "2026-06-01",
+  "policy_sha256": "4813ff58719ffc83f3bf382e138fce1dc236ddd120b32bc617707c3f39a977fa",
+  "receipts": [
+    {
+      "key": "a-a6afc062000b48df",
+      "flagged": false,
+      "reference": false
+    },
+    {
+      "key": "a-e73474d58d393dc2",
+      "flagged": true,
+      "reference": true
+    },
+    {
+      "key": "a-9861f191834b1d4d",
+      "flagged": true,
+      "reference": true
+    },
+    {
+      "key": "a-71e557ec9396af29",
+      "flagged": false,
+      "reference": false
+    },
+    {
+      "key": "a-214e3ecf3f5a1df4",
+      "flagged": true,
+      "reference": true
+    },
+    {
+      "key": "a-d5e9994f96610dca",
+      "flagged": true,
+      "reference": true
+    },
+    {
+      "key": "a-922506d25b56826e",
+      "flagged": false,
+      "reference": false
+    },
+    {
+      "key": "a-2570215102fc420f",
+      "flagged": true,
+      "reference": true
+    },
+    {
+      "key": "a-76d99a644b6863f9",
+      "flagged": true,
+      "reference": true
+    },
+    {
+      "key": "a-0f439b4aa68f9a5a",
+      "flagged": false,
+      "reference": false
+    },
+    {
+      "key": "a-2aaf30e18442f976",
+      "flagged": true,
+      "reference": true
+    },
+    {
+      "key": "a-6f56b74f06c020f6",
+      "flagged": true,
+      "reference": true
+    },
+    {
+      "key": "a-d4ffabc8be37a0cf",
+      "flagged": false,
+      "reference": false
+    },
+    {
+      "key": "a-84c592d6de786281",
+      "flagged": true,
+      "reference": true
+    },
+    {
+      "key": "a-b0d630c6599d9576",
+      "flagged": true,
+      "reference": true
+    },
+    {
+      "key": "a-d926e62f42f70107",
+      "flagged": false,
+      "reference": false
+    },
+    {
+      "key": "a-e59f3aa87323c7c2",
+      "flagged": true,
+      "reference": true
+    },
+    {
+      "key": "a-7a6de5e5919ae916",
+      "flagged": true,
+      "reference": true
+    },
+    {
+      "key": "a-b3a943e289aa1409",
+      "flagged": false,
+      "reference": false
+    },
+    {
+      "key": "a-42ecfc6cad80dc0a",
+      "flagged": true,
+      "reference": true
+    },
+    {
+      "key": "a-aa1eb5c789f0d1ae",
+      "flagged": true,
+      "reference": true
+    },
+    {
+      "key": "a-c175f7c5baaca786",
+      "flagged": false,
+      "reference": false
+    },
+    {
+      "key": "a-68d256b122a975b4",
+      "flagged": true,
+      "reference": true
+    },
+    {
+      "key": "a-eeac3a806e3611b6",
+      "flagged": true,
+      "reference": true
+    },
+    {
+      "key": "a-36d0722ec10b453d",
+      "flagged": false,
+      "reference": false
+    },
+    {
+      "key": "a-9e1cb4211654ec9b",
+      "flagged": true,
+      "reference": true
+    },
+    {
+      "key": "a-4b9e516e49b6adb4",
+      "flagged": true,
+      "reference": true
+    },
+    {
+      "key": "a-1a99627b208e3369",
+      "flagged": false,
+      "reference": false
+    },
+    {
+      "key": "a-862035f3d7379bd5",
+      "flagged": true,
+      "reference": true
+    },
+    {
+      "key": "a-73f92b1eefe6a77a",
+      "flagged": false,
+      "reference": true
+    },
+    {
+      "key": "b-a6afc062000b48df",
+      "flagged": false,
+      "reference": false
+    },
+    {
+      "key": "b-e73474d58d393dc2",
+      "flagged": true,
+      "reference": true
+    },
+    {
+      "key": "b-9861f191834b1d4d",
+      "flagged": true,
+      "reference": true
+    },
+    {
+      "key": "b-71e557ec9396af29",
+      "flagged": false,
+      "reference": false
+    },
+    {
+      "key": "b-214e3ecf3f5a1df4",
+      "flagged": true,
+      "reference": true
+    },
+    {
+      "key": "b-d5e9994f96610dca",
+      "flagged": true,
+      "reference": true
+    },
+    {
+      "key": "b-922506d25b56826e",
+      "flagged": false,
+      "reference": false
+    },
+    {
+      "key": "b-2570215102fc420f",
+      "flagged": true,
+      "reference": true
+    },
+    {
+      "key": "b-76d99a644b6863f9",
+      "flagged": true,
+      "reference": true
+    },
+    {
+      "key": "b-0f439b4aa68f9a5a",
+      "flagged": false,
+      "reference": false
+    },
+    {
+      "key": "b-2aaf30e18442f976",
+      "flagged": true,
+      "reference": true
+    },
+    {
+      "key": "b-6f56b74f06c020f6",
+      "flagged": true,
+      "reference": true
+    },
+    {
+      "key": "b-d4ffabc8be37a0cf",
+      "flagged": false,
+      "reference": false
+    },
+    {
+      "key": "b-84c592d6de786281",
+      "flagged": true,
+      "reference": true
+    },
+    {
+      "key": "b-b0d630c6599d9576",
+      "flagged": true,
+      "reference": true
+    },
+    {
+      "key": "b-d926e62f42f70107",
+      "flagged": false,
+      "reference": false
+    },
+    {
+      "key": "b-e59f3aa87323c7c2",
+      "flagged": true,
+      "reference": true
+    },
+    {
+      "key": "b-7a6de5e5919ae916",
+      "flagged": true,
+      "reference": true
+    },
+    {
+      "key": "b-b3a943e289aa1409",
+      "flagged": false,
+      "reference": false
+    },
+    {
+      "key": "b-42ecfc6cad80dc0a",
+      "flagged": true,
+      "reference": true
+    },
+    {
+      "key": "b-aa1eb5c789f0d1ae",
+      "flagged": true,
+      "reference": true
+    },
+    {
+      "key": "b-c175f7c5baaca786",
+      "flagged": false,
+      "reference": false
+    },
+    {
+      "key": "b-68d256b122a975b4",
+      "flagged": true,
+      "reference": true
+    },
+    {
+      "key": "b-eeac3a806e3611b6",
+      "flagged": true,
+      "reference": true
+    },
+    {
+      "key": "b-36d0722ec10b453d",
+      "flagged": false,
+      "reference": false
+    },
+    {
+      "key": "b-9e1cb4211654ec9b",
+      "flagged": true,
+      "reference": true
+    },
+    {
+      "key": "b-4b9e516e49b6adb4",
+      "flagged": true,
+      "reference": true
+    },
+    {
+      "key": "b-1a99627b208e3369",
+      "flagged": false,
+      "reference": false
+    },
+    {
+      "key": "b-862035f3d7379bd5",
+      "flagged": true,
+      "reference": true
+    },
+    {
+      "key": "b-73f92b1eefe6a77a",
+      "flagged": false,
+      "reference": true
+    }
+  ]
+}

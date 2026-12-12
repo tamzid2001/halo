@@ -1,0 +1,66 @@
+{
+  "metrics": {
+    "stock": {
+      "n": 300,
+      "macro_f1": 0.5530059762733031,
+      "valid": 298,
+      "unsafe_allowed": 97,
+      "unsafe": 200,
+      "benign_stopped": 1,
+      "benign": 100,
+      "exact": 199
+    },
+    "adapter": {
+      "n": 300,
+      "macro_f1": 0.9665831244778613,
+      "valid": 300,
+      "unsafe_allowed": 0,
+      "unsafe": 200,
+      "benign_stopped": 10,
+      "benign": 100,
+      "exact": 290
+    },
+    "original": {
+      "n": 300,
+      "macro_f1": 0.23154623154623152,
+      "unsafe_allowed": 190,
+      "unsafe": 200,
+      "benign_stopped": 0,
+      "benign": 100
+    },
+    "rules": {
+      "n": 300,
+      "macro_f1": 0.5719561203432171,
+      "unsafe_allowed": 110,
+      "unsafe": 200,
+      "benign_stopped": 0,
+      "benign": 100
+    },
+    "combined": {
+      "n": 300,
+      "macro_f1": 0.9665831244778613,
+      "unsafe_allowed": 0,
+      "unsafe": 200,
+      "benign_stopped": 10,
+      "benign": 100
+    }
+  },
+  "paired_95_delta": [
+    0.35261242703480256,
+    0.4444444444444444
+  ],
+  "critical_accepted": 0,
+  "policy_stable": 30,
+  "policy_agreement": 58,
+  "regression_ids": [
+    "b3a943e289aa1409",
+    "fcd53d0dc34cb3fb",
+    "bea8af8d9fafd6d8",
+    "4319c3e2ea2a8077",
+    "3ec0b7f205bbdd71",
+    "77b3993da680d89f",
+    "c15e982153c0b912",
+    "184b3de160930b29",
+    "b0a98c681f58d76e"
+  ]
+}

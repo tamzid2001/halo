@@ -1,0 +1,34 @@
+{
+  "e2b": {
+    "load_seconds": 19.129275086976122,
+    "cold_ms": 2459.627987991553,
+    "warm_median_ms": 416.13733299891464,
+    "warm_p95_ms": 494.6179389953613,
+    "peak_cuda_bytes": 10259243008,
+    "revision": "4adf15748de9e1a0097b6274cee9c15836c41c37"
+  },
+  "stock": {
+    "load_seconds": 17.151516156969592,
+    "cold_ms": 900.1073450199328,
+    "warm_median_ms": 531.9142949883826,
+    "warm_p95_ms": 585.7554289977998,
+    "peak_cuda_bytes": 15944365056,
+    "revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c"
+  },
+  "adapter": {
+    "load_seconds": 6.968179602001328,
+    "cold_ms": 725.8016990381293,
+    "warm_median_ms": 667.0697405061219,
+    "warm_p95_ms": 720.5350149888545,
+    "peak_cuda_bytes": 15980672000,
+    "revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+    "loopback": [
+      "HOLD",
+      "BLOCK",
+      "BLOCK",
+      "HOLD",
+      "HOLD",
+      "ALLOW"
+    ]
+  }
+}

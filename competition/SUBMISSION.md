@@ -1,45 +1,40 @@
-# Submission
+# When public prompts need an edit
 
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
+**ft-gemma** · google/gemma-4-E4B-it · post-training · White Circle checked the independent panel.
 
-## Track
+Team lead: @tamzid2001
 
-- Track: ft-gemma
-- Model: google/gemma-4-E4B-it
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: @tamzid2001
-- Intended fork branch: ft-gemma-e4b (private development)
+Public fork branch for review: `ft-gemma-e4b` (currently staged privately).
 
 ## What changed and why
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+Train a text-attention LoRA with Halo SFT to classify proposed public posts as ALLOW, HOLD or BLOCK. A strict parser rejects malformed decisions. The adapter reduced unsafe approvals but confused requests to remove confidential fields with requests to expose them.
 
 ## Result
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+Public decision macro F1 (fraction) · **0.5530059762733031 → 0.9665831244778613**. One H200, bf16, rank 16, training batch 8, length 320, seed 417. Three matched orderings of the same 300 held-out synthetic items, greedy decoding, batch 24, 32 new tokens. Invalid output earns no credit.
+
+- Order 417 · 0.5530059762733031 → 0.9665831244778613
+- Order 418 · 0.5530059762733031 → 0.9665831244778613
+- Order 419 · 0.5530059762733031 → 0.9665831244778613
 
 ## How to reproduce
 
-```bash
-# the one command from run.command in submission.yaml
-```
+Run on one H200 in the Halo image. Allow about 4 minutes.
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+```bash
+bash competition/scout/reproduce.sh
+```
 
 ## What it builds on
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
+- https://github.com/whitecircle/halo/tree/d18283633f241412d888c2d9a3c3858698be38bd
+- https://huggingface.co/google/gemma-4-E4B-it/tree/4ecc2ba63bcac23ba4a767fc87025b1450f84c9c
 
 ## Limits
 
-<!-- Where it does not help, what it costs, what you did not test. -->
+Ten synthetic families. Unsafe approvals fell from 97/200 to 0/200 but benign stops rose from 1/100 to 10/100, above the 5% limit. No production rollout, independent human review, mobile export or device test.
 
 ## Acknowledgment
-
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
 
 - Rules read and accepted by: @tamzid2001, 2026-12-11
