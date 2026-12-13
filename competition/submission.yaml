@@ -111,7 +111,7 @@ finetune:
   generated_with: ["OpenAI Codex: GPT-6 (template design)"]   # models that generated the data, each as "<service>: <model>"
   eval_command: "bash competition/scout/eval.sh"   # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
   eval_data: "https://huggingface.co/datasets/tamzidullah/halo-scout-public-prompts/blob/8dbbd1ebf890bf60f30ff80a475820005ccd97b2/test.jsonl"   # where your eval data is. Scores for the base model and yours go in result.baseline/.value
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
+  post: "https://x.com/tamzid_ullah/status/2131816323265298570"              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
 # ------------------------------------------------------------------------------------------------------------
@@ -138,7 +138,7 @@ partner:
 #   - Before the cutoff, for the judged submission: publish your writeup (below), post on X for a
 #     post-training track (finetune.post), push your final code to your public fork, and make your HuggingFace
 #     model and datasets public. Push nothing after the cutoff, to GitHub or to HuggingFace.
-final_review: false
+final_review: true
 # TRAJECTORIES. Some tracks judge how you worked with coding agents and models. If you used agents and don't
 # submit your trajectories, you're not in those tracks. A submission without trajectories is still judged.
 # Trajectories are the session logs your agents saved while you worked, from your own harness too. Send only
@@ -157,7 +157,7 @@ writeup: "https://huggingface.co/spaces/tamzidullah/halo-scout-report"         #
                     # a "Platforms used" section.
 artifacts: ["competition/scout/evidence/probe.json", "competition/scout/evidence/replay.txt", "competition/scout/evidence/scout-rules.json", "competition/scout/evidence/summary.json", "competition/scout/evidence/test-adapter-417.json", "competition/scout/evidence/test-adapter-418.json", "competition/scout/evidence/test-adapter-419.json", "competition/scout/evidence/test-stock-417.json", "competition/scout/evidence/test-stock-418.json", "competition/scout/evidence/test-stock-419.json", "competition/scout/evidence/train.json", "competition/scout/evidence/white-circle.json"]   # paths with logs, traces or profiles
 agents: [{name: "Codex", model: "GPT-6"}]
-notes: "Hugging Face job 6b1c915083f78225c49f39c8. Set SCOUT_ADAPTER to a local adapter directory for eval.sh or omit for stock. Reproduce trains from public base weights. No training on policy verdicts. Agent sessions omitted because the mixed-project transcript contains credentials and private work. The participant will add the X post URL before final review."   # free form: anything else the judges should know
+notes: "Hugging Face job 6b1c915083f78225c49f39c8. Set SCOUT_ADAPTER to a local adapter directory for eval.sh or omit for stock. Reproduce trains from public base weights. No training on policy verdicts. Agent sessions omitted because the mixed-project transcript contains credentials and private work."   # free form: anything else the judges should know
 limitations: "Ten synthetic families. Unsafe approvals fell from 97/200 to 0/200 but benign stops rose from 1/100 to 10/100, above the 5% limit. No production rollout, independent human review, mobile export or device test."   # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.

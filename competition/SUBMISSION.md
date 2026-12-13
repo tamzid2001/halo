@@ -6,7 +6,7 @@ Team lead: @tamzid2001
 
 Public fork branch for review: `ft-gemma-e4b`.
 
-[Writeup and evidence](https://huggingface.co/spaces/tamzidullah/halo-scout-report)
+[Writeup and evidence](https://huggingface.co/spaces/tamzidullah/halo-scout-report) · [Public post](https://x.com/tamzid_ullah/status/2131816323265298570)
 
 ## What changed and why
 
